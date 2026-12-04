@@ -30,10 +30,11 @@ public class UserService {
         }
     }
 
+    @org.springframework.transaction.annotation.Transactional
     public User register(UserCredentials userCredentials) {
         User user = new User();
         user.setLogin(userCredentials.getLogin());
-        userRepository.save(user);
+        userRepository.saveAndFlush(user);
         userRepository.updatePasswordSha(user.getId(), userCredentials.getLogin(), userCredentials.getPassword());
         return user;
     }

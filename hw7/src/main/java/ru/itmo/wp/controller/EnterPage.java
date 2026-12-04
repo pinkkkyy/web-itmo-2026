@@ -44,7 +44,16 @@ public class EnterPage extends Page {
             return "EnterPage";
         }
 
-        setUser(httpSession, userService.findByLoginAndPassword(enterForm.getLogin(), enterForm.getPassword()));
+        ru.itmo.wp.domain.User user = userService.findByLoginAndPassword(enterForm.getLogin(), enterForm.getPassword());
+        if (user == null) {
+            bindingResult.rejectValue("password", "password.invalid", "Invalid login or password");
+            return "EnterPage";
+        }
+        if (user.isDisabled()) {
+            bindingResult.rejectValue("password", "user.disabled", "User is disabled");
+            return "EnterPage";
+        }
+        setUser(httpSession, user);
         setMessage(httpSession, "Hello, " + getUser(httpSession).getLogin());
 
         return "redirect:";

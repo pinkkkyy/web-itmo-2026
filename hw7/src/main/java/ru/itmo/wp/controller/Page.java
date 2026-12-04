@@ -8,6 +8,13 @@ import ru.itmo.wp.service.UserService;
 import javax.servlet.http.HttpSession;
 
 public class Page {
+    @Autowired
+    private ru.itmo.wp.service.NoticeService noticeService;
+
+    @ModelAttribute("notices")
+    public java.util.List<ru.itmo.wp.domain.Notice> getNotices() {
+        return noticeService.findAll();
+    }
     private static final String USER_ID_SESSION_KEY = "userId";
     private static final String MESSAGE_SESSION_KEY = "message";
 

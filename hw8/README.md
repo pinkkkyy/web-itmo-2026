@@ -63,11 +63,7 @@ mvnw.cmd spring-boot:run      # Windows
 2. Запуск создаст таблицы:
    - `user`
    - Другие необходимые таблицы
-3. Добавьте к таблице `user` колонку `passwordSha` со значением по умолчанию `NULL`, например через Adminer:
-
-   ```sql
-   ALTER TABLE `user` ADD COLUMN `passwordSha` VARCHAR(255) DEFAULT NULL;
-   ```
+3. Hibernate автоматически создаст колонку `passwordSha` для входа и регистрации.
 4. Убедитесь, что всё работает:
    - Регистрация
    - Вход

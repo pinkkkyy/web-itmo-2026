@@ -6,7 +6,11 @@ import javax.persistence.*;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
 
 /** @noinspection unused*/
 @Entity
@@ -33,6 +37,19 @@ public class Post {
 
     @CreationTimestamp
     private Date creationTime;
+
+    @OneToMany(mappedBy = "post")
+    @OrderBy("creationTime ASC, id ASC")
+    private List<Comment> comments = new ArrayList<>();
+
+    @ManyToMany
+    @JoinTable(name = "post_tag", joinColumns = @JoinColumn(name = "post_id"),
+            inverseJoinColumns = @JoinColumn(name = "tag_id"))
+    @OrderBy("name ASC")
+    private Set<Tag> tags = new LinkedHashSet<>();
+
+    public List<Comment> getComments() { return comments; }
+    public Set<Tag> getTags() { return tags; }
 
     public long getId() {
         return id;

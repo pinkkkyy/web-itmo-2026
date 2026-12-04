@@ -15,10 +15,16 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
+    @org.springframework.transaction.annotation.Transactional
+    public void setDisabled(long id, boolean disabled) {
+        userRepository.findById(id).ifPresent(user -> user.setDisabled(disabled));
+    }
+
+    @org.springframework.transaction.annotation.Transactional
     public User register(UserCredentials userCredentials) {
         User user = new User();
         user.setLogin(userCredentials.getLogin());
-        userRepository.save(user);
+        userRepository.saveAndFlush(user);
         userRepository.updatePassword(user.getId(), userCredentials.getLogin(), userCredentials.getPassword());
         return user;
     }
