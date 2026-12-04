@@ -1,4 +1,5 @@
 import React from 'react';
+import PageLink from '../../PageLink';
 
 const EnterOrRegister = ({user, setUser, setPage}) => {
 
@@ -7,21 +8,13 @@ const EnterOrRegister = ({user, setUser, setPage}) => {
             {user
                 ?
                 <>
-                    {user.login}
-                    <a href="#" onClick={(event) => {
-                        setUser(null)
-                        event.preventDefault()
-                    }}>
-                        Logout
-                    </a>
+                    {user.name} ({user.login}) | <PageLink to="logout" onNavigate={() => setUser(null)}>Logout</PageLink>
                 </>
                 :
                 <>
-                    <a href="" onClick={(event) => {
-                        setPage('enter')
-                        event.preventDefault()
-                    }}>Enter</a>
-                    <a href="">Register</a>
+                    <PageLink to="enter" onNavigate={() => setPage('enter')}>Enter</PageLink>
+                    {' | '}
+                    <PageLink to="register" onNavigate={() => setPage('register')}>Register</PageLink>
                 </>
             }
         </div>

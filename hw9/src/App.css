@@ -1,0 +1,18 @@
+.post-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.comments .comment {
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+}
+
+.comment-form label {
+    display: block;
+}
+
+.comment-form .field textarea {
+    box-sizing: border-box;
+    min-height: 5rem;
+}

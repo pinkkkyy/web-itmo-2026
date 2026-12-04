@@ -1,6 +1,7 @@
 import React from 'react';
+import PageLink from '../../../PageLink';
 
-const Section = ({post}) => {
+const Section = ({post, openPost}) => {
     return (
         <section>
             <div className="header">
@@ -10,7 +11,7 @@ const Section = ({post}) => {
                 {post.text}
             </div>
             <div className="footer">
-                <a href="#">View all</a>
+                <PageLink to={`post-${post.id}`} onNavigate={() => openPost(post.id)}>View all</PageLink>
             </div>
         </section>
     );

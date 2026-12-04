@@ -1,28 +1,18 @@
 import React from 'react';
+import PageLink from '../../PageLink';
 
 const Navigation = ({user, setPage}) => {
     return (
         <nav>
             <ul>
-                <li>
-                    <a href="" onClick={(event) => {
-                        event.preventDefault()
-                    }}>Home</a>
-                </li>
-                <li><a href="">Users</a></li>
-                {user
-                    ?
+                <li><PageLink to="index" onNavigate={() => setPage('index')}>Home</PageLink></li>
+                <li><PageLink to="users" onNavigate={() => setPage('users')}>Users</PageLink></li>
+                {user && (
                     <li>
-                        <a href="" onClick={(event)=>{
-                            event.preventDefault()
-                            setPage('writePost')
-                        }}>
-                            Write Post
-                        </a>
+                        <PageLink to="writePost" onNavigate={() => setPage('writePost')}>Write Post</PageLink>
                     </li>
-                    : null
-                }
-                <li><a href="">Posts</a></li>
+                )}
+                <li><PageLink to="index" onNavigate={() => setPage('index')}>Posts</PageLink></li>
             </ul>
         </nav>
     );

@@ -7,7 +7,7 @@ const Header = ({user, setUser, setPage}) => {
 
     return (
         <header>
-            <Translations/>
+            <Translations setPage={setPage}/>
             <EnterOrRegister user={user} setUser={setUser} setPage={setPage}/>
             <Navigation user={user} setPage={setPage}/>
         </header>

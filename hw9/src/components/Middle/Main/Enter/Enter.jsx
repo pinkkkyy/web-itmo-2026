@@ -1,4 +1,4 @@
-import React, {useCallback, useRef, useState} from 'react';
+import React, {useRef, useState} from 'react';
 
 const Enter = ({users, setUser, setPage}) => {
 
@@ -7,12 +7,14 @@ const Enter = ({users, setUser, setPage}) => {
     const [error, setError] = useState(null)
 
 
-    const onEnter = useCallback(() => {
+    const onEnter = (event) => {
+        event.preventDefault()
         const login = loginInputRef.current.value
         const password = passwordInputRef.current.value
 
         if (login.trim().length === 0 || password.length === 0) {
             setError('Password or login could not be empty')
+            return
         }
         const loggedIn = users.find((user) => user.login === login)
         if (!loggedIn){
@@ -21,17 +23,13 @@ const Enter = ({users, setUser, setPage}) => {
             setUser(loggedIn)
             setPage('index')
         }
-    }, [])
+    }
 
     return (
         <div className="enter form-box">
             <div className="header">Enter</div>
             <div className="body">
-                <form method="" action="" onSubmit={event => {
-                    event.preventDefault()
-                    onEnter()
-                }}>
-                    <input type="hidden" name="action" value="enter"/>
+                <form onSubmit={onEnter}>
                     <div className="field">
                         <div className="name">
                             <label htmlFor="login">Login</label>
@@ -39,6 +37,7 @@ const Enter = ({users, setUser, setPage}) => {
                         <div className="value">
                             <input
                                 autoFocus
+                                id="login"
                                 name="login"
                                 ref={loginInputRef}
                                 onChange={() => setError(null)}
@@ -51,6 +50,7 @@ const Enter = ({users, setUser, setPage}) => {
                         </div>
                         <div className="value">
                             <input
+                                id="password"
                                 name="password"
                                 type="password"
                                 ref={passwordInputRef}

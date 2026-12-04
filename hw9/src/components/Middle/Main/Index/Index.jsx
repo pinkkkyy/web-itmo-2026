@@ -1,16 +1,15 @@
 import React from 'react';
+import Post from '../Post/Post';
 
-const Index = () => {
+const Index = ({posts, comments, users, openPost}) => {
     return (
-        <div>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ad eos maxime minima odit ratione tenetur veniam!
-            Animi autem deleniti dicta dolore et excepturi impedit inventore, ipsa iste iure laborum magni minus, modi
-            mollitia perferendis praesentium quae quos rem sequi sint sit temporibus vitae voluptatibus. Accusamus ad
-            adipisci alias aliquid aperiam, architecto consequatur culpa dicta et eveniet fuga fugit ipsa iure iusto
-            nobis numquam, omnis quam quasi qui quia reiciendis repudiandae sunt suscipit voluptate voluptatem. Ea,
-            eligendi enim, facilis ipsam molestias necessitatibus nesciunt nobis non perspiciatis provident quam, qui
-            quidem sit. A aspernatur commodi distinctio eum minima nam quia quo, voluptatibus.
-        </div>
+        <>
+            {posts.map(post => (
+                <Post key={post.id} post={post} author={users.find(user => user.id === post.userId)}
+                      commentCount={comments.filter(comment => comment.postId === post.id).length}
+                      openPost={openPost}/>
+            ))}
+        </>
     );
 };
 
