@@ -62,8 +62,8 @@ mvnw.cmd spring-boot:run      # Windows
 2. Добавьте пользователей и посты, например:
 
    ```sql
-   INSERT INTO `user` (`id`, `login`, `creationTime`) VALUES (1, 'alice', NOW()), (2, 'bob', NOW());
-   INSERT INTO `post` (`id`, `user_id`, `title`, `text`, `creationTime`) VALUES
+   INSERT INTO `user` (`id`, `login`, `creation_time`) VALUES (1, 'alice', NOW()), (2, 'bob', NOW());
+   INSERT INTO `post` (`id`, `user_id`, `title`, `text`, `creation_time`) VALUES
        (1, 1, 'First post', 'Hello from Alice', NOW()),
        (2, 2, 'Second post', 'Hello from Bob', NOW());
    ```

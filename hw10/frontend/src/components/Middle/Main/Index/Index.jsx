@@ -1,17 +1,11 @@
 import React from 'react';
+import Post from '../Post';
 
-const Index = () => {
-    return (
-        <div>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium adipisci asperiores culpa
-            cupiditate deserunt eaque esse eum explicabo molestiae nam nemo nisi, nostrum numquam, pariatur quae
-            quia quod sed vel veritatis voluptates. Aliquam distinctio facere illo laborum libero natus odio officia
-            officiis placeat, provident recusandae rem reprehenderit saepe tempore totam vero, voluptatibus? A ad
-            autem deleniti dignissimos ea error ex, inventore ipsum molestias omnis quae quam quo, repellat,
-            reprehenderit tenetur? A amet aperiam assumenda aut autem, delectus dicta eaque earum explicabo fugit in
-            iusto nulla quas quis quos ratione, rem saepe temporibus ut vitae. Dicta fugit libero maxime quas qui.
-        </div>
-    )
-};
+const Index = ({posts, error}) => {
+    if (!posts) return <p>{error ? 'Could not load posts' : 'Loading posts...'}</p>
+    if (posts.length === 0) return <p>No posts yet</p>
+
+    return posts.map(post => <Post post={post} key={post.id} link/>)
+}
 
 export default Index;

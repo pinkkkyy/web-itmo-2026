@@ -6,5 +6,5 @@ import ru.itmo.wp.domain.Post;
 import java.util.List;
 
 public interface PostRepository extends JpaRepository<Post, Long> {
-    List<Post> findAllByOrderByCreationTimeDesc();
+    List<Post> findAllByOrderByCreationTimeDescIdDesc();
 }

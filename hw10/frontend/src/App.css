@@ -1,0 +1,80 @@
+main article .post-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-top: 0.5rem;
+}
+
+.form .field .value {
+    max-width: 100%;
+}
+
+aside section .body,
+aside section .header {
+    overflow-wrap: anywhere;
+}
+
+.form-box {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+    html {
+        min-width: 0;
+    }
+
+    header > a:first-child {
+        display: block;
+    }
+
+    header > a img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    header .languages {
+        position: static;
+        float: right;
+    }
+
+    header .enter-or-register-box {
+        position: static;
+        margin-top: 0.5rem;
+    }
+
+    .middle {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 1rem;
+    }
+
+    .middle aside {
+        width: auto;
+    }
+
+    .middle main {
+        margin-right: 0;
+    }
+
+    .form-box .field {
+        margin: 1rem;
+    }
+
+    .form-box .field .name,
+    .form-box .field .value {
+        float: none;
+        width: auto;
+        text-align: left;
+    }
+
+    .form-box .field input,
+    .form .field input,
+    .form .field textarea {
+        box-sizing: border-box;
+    }
+
+    .form-box .button-field,
+    .form-box .error {
+        margin-left: 1rem;
+    }
+}

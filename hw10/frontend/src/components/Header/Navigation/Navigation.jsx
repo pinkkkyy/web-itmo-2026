@@ -1,35 +1,15 @@
 import React from 'react';
-import {useNavigate} from "react-router-dom";
+import {NavLink} from 'react-router-dom';
 
-const Navigation = ({login}) => {
-
-    const router = useNavigate()
-
-    return (
-        <nav>
-            <ul>
-                <li>
-                    <a href="" onClick={(event) => {
-                        event.preventDefault()
-                        router("/")
-                    }}>Home</a>
-                </li>
-                <li><a href="">Users</a></li>
-                {login
-                    ?
-                    <li>
-                        <a href="" onClick={(event)=>{
-                            event.preventDefault()
-                        }}>
-                            Write Post
-                        </a>
-                    </li>
-                    : null
-                }
-                <li><a href="">Posts</a></li>
-            </ul>
-        </nav>
-    );
-};
+const Navigation = ({login}) => (
+    <nav>
+        <ul>
+            <li><NavLink to="/" end>Home</NavLink></li>
+            <li><NavLink to="/users">Users</NavLink></li>
+            {login && <li><NavLink to="/write-post">Write Post</NavLink></li>}
+            <li><NavLink to="/posts" end>Posts</NavLink></li>
+        </ul>
+    </nav>
+)
 
 export default Navigation;

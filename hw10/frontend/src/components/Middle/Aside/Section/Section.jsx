@@ -1,4 +1,5 @@
 import React from 'react';
+import {Link} from 'react-router-dom';
 
 const Section = ({post}) => {
     return (
@@ -7,10 +8,10 @@ const Section = ({post}) => {
                 {post.title}
             </div>
             <div className="body">
-                {post.text}
+                {post.text.length > 140 ? post.text.slice(0, 140) + '…' : post.text}
             </div>
             <div className="footer">
-                <a href="#">View all</a>
+                <Link to={`/posts/${post.id}`}>View all</Link>
             </div>
         </section>
     );

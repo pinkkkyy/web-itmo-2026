@@ -3,12 +3,10 @@ package ru.itmo.wp.domain;
 import org.hibernate.annotations.CreationTimestamp;
 
 import javax.persistence.*;
-import javax.validation.constraints.NotEmpty;
-import javax.validation.constraints.NotNull;
+import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Size;
 import java.util.Date;
 
-/** @noinspection unused*/
 @Entity
 @Table(indexes = @Index(columnList = "creationTime"))
 public class Post {
@@ -20,14 +18,12 @@ public class Post {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @NotNull
-    @NotEmpty
-    @Size(min = 1, max = 60)
+    @NotBlank(message = "Title cannot be empty")
+    @Size(max = 60, message = "Title must be at most 60 characters")
     private String title;
 
-    @NotNull
-    @NotEmpty
-    @Size(min = 1, max = 65000)
+    @NotBlank(message = "Text cannot be empty")
+    @Size(max = 65000, message = "Text must be at most 65000 characters")
     @Lob
     private String text;
 

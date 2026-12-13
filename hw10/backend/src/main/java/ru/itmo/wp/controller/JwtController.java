@@ -1,8 +1,10 @@
 package ru.itmo.wp.controller;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import ru.itmo.wp.domain.User;
 import ru.itmo.wp.exception.ValidationException;
 import ru.itmo.wp.form.UserCredentials;
@@ -44,7 +46,11 @@ public class JwtController {
 
     @GetMapping("/jwt")
     public User find(@RequestParam String jwt){
-        return jwtService.find(jwt);
+        User user = jwtService.find(jwt);
+        if (user == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        }
+        return user;
     }
 
 }

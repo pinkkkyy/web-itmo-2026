@@ -1,4 +1,5 @@
 import React from 'react';
+import {Link} from 'react-router-dom';
 import logo from "../../../assets/img/logo.png";
 import en from "../../../assets/img/gb.png";
 import ru from "../../../assets/img/ru.png";
@@ -6,16 +7,12 @@ import ru from "../../../assets/img/ru.png";
 const Translations = () => {
     return (
         <>
-            <a href="/">
+            <Link to="/">
                 <img src={logo} alt="Codeforces" title="Codeforces"/>
-            </a>
+            </Link>
             <div className="languages">
-                <a href="#">
-                    <img src={en} alt="In English" title="In English"/>
-                </a>
-                <a href="#">
-                    <img src={ru} alt="In Russian" title="In Russian"/>
-                </a>
+                <img src={en} alt="English" title="English"/>{' '}
+                <img src={ru} alt="Russian" title="Russian"/>
             </div>
         </>
     );
